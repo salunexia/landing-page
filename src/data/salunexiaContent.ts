@@ -250,13 +250,13 @@ export const STORY_CONTENT = {
   title: "Our Story",
   founded: "Founded in 2024",
   founders: [
-    { name: "Dr. Hottua", role: "Medical Doctor & Co-Founder" },
-    { name: "Abi", role: "Engineering & Technical Lead" },
+    { name: "dr. Hottua", role: "Medical Doctor & Co-Founder" },
+    { name: "Abi", role: "Software Engineer & Co-Founder" },
   ],
   paragraphs: [
     "Salunexia began in 2024 when Hottua and Abi met through mutual acquaintances and realized they shared the same conviction: healthcare technology should solve real daily problems.",
     "The idea started with Hottua, a medical doctor who saw firsthand how much time administrative work pulls away from clinical care. As AI and automation matured, he pictured a healthcare system where routine coordination runs quietly in the background—freeing doctors and staff to focus on patients.",
-    "Partnering with Abi, who leads engineering and technical development, that clinical insight took shape as working software.",
+    "Partnering with Abi, who experienced in software engineering and AI developement also done lead some digitalization projects across some industries. Those experience bring the idea of clinical insight took shape as working software.",
     "Today, we focus on practical technology that bridges everyday clinic operations and modern digital care.",
   ],
   visionTitle: "Our Vision",

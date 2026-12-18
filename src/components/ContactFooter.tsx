@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { CONTACT_CONTENT } from '../data/salunexiaContent';
+import { useState } from "react";
+import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CONTACT_CONTENT } from "../data/salunexiaContent";
 
 export function ContactFooter() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -32,7 +32,10 @@ export function ContactFooter() {
 
             <div className="mt-10 border-t border-white/15 pt-6">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-1 h-4 w-4 flex-none text-care-soft" aria-hidden="true" />
+                <MapPin
+                  className="mt-1 h-4 w-4 flex-none text-care-soft"
+                  aria-hidden="true"
+                />
                 <div>
                   <p className="text-[15px] font-semibold text-white">
                     {CONTACT_CONTENT.company}
@@ -58,7 +61,9 @@ export function ContactFooter() {
                     <MessageCircle className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-[13px] text-white/65">WhatsApp & Mobile</p>
+                    <p className="text-[13px] text-white/65">
+                      WhatsApp & Mobile
+                    </p>
                     <a
                       href={CONTACT_CONTENT.whatsappHref}
                       className="ui-link ui-focus font-mono text-[17px] font-medium text-white"
@@ -69,15 +74,23 @@ export function ContactFooter() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => handleCopy('whatsapp', CONTACT_CONTENT.whatsappDisplay)}
+                  onClick={() =>
+                    handleCopy("whatsapp", CONTACT_CONTENT.whatsappDisplay)
+                  }
                   className="ui-press ui-press--on-dark ui-focus inline-flex h-9 items-center gap-2 rounded-control border border-white/20 bg-white/5 px-3 text-[13px] font-medium text-white hover:bg-white/10"
                   aria-label="Copy WhatsApp number"
                 >
-                  <span className="ui-swap" data-swapped={copiedKey === 'whatsapp'}>
+                  <span
+                    className="ui-swap"
+                    data-swapped={copiedKey === "whatsapp"}
+                  >
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <Check className="h-3.5 w-3.5 text-care-soft" aria-hidden="true" />
+                    <Check
+                      className="h-3.5 w-3.5 text-care-soft"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <span>{copiedKey === 'whatsapp' ? 'Copied' : 'Copy'}</span>
+                  <span>{copiedKey === "whatsapp" ? "Copied" : "Copy"}</span>
                 </button>
               </div>
 
@@ -91,7 +104,9 @@ export function ContactFooter() {
                     <Phone className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-[13px] text-white/65">Office Telephone</p>
+                    <p className="text-[13px] text-white/65">
+                      Office Telephone
+                    </p>
                     <a
                       href={CONTACT_CONTENT.phoneHref}
                       className="ui-link ui-focus font-mono text-[17px] font-medium text-white"
@@ -102,15 +117,23 @@ export function ContactFooter() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => handleCopy('phone', CONTACT_CONTENT.phoneDisplay)}
+                  onClick={() =>
+                    handleCopy("phone", CONTACT_CONTENT.phoneDisplay)
+                  }
                   className="ui-press ui-press--on-dark ui-focus inline-flex h-9 items-center gap-2 rounded-control border border-white/20 bg-white/5 px-3 text-[13px] font-medium text-white hover:bg-white/10"
                   aria-label="Copy office telephone number"
                 >
-                  <span className="ui-swap" data-swapped={copiedKey === 'phone'}>
+                  <span
+                    className="ui-swap"
+                    data-swapped={copiedKey === "phone"}
+                  >
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <Check className="h-3.5 w-3.5 text-care-soft" aria-hidden="true" />
+                    <Check
+                      className="h-3.5 w-3.5 text-care-soft"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <span>{copiedKey === 'phone' ? 'Copied' : 'Copy'}</span>
+                  <span>{copiedKey === "phone" ? "Copied" : "Copy"}</span>
                 </button>
               </div>
 
@@ -135,15 +158,21 @@ export function ContactFooter() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => handleCopy('email', CONTACT_CONTENT.email)}
+                  onClick={() => handleCopy("email", CONTACT_CONTENT.email)}
                   className="ui-press ui-press--on-dark ui-focus inline-flex h-9 items-center gap-2 rounded-control border border-white/20 bg-white/5 px-3 text-[13px] font-medium text-white hover:bg-white/10"
                   aria-label="Copy email address"
                 >
-                  <span className="ui-swap" data-swapped={copiedKey === 'email'}>
+                  <span
+                    className="ui-swap"
+                    data-swapped={copiedKey === "email"}
+                  >
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <Check className="h-3.5 w-3.5 text-care-soft" aria-hidden="true" />
+                    <Check
+                      className="h-3.5 w-3.5 text-care-soft"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <span>{copiedKey === 'email' ? 'Copied' : 'Copy'}</span>
+                  <span>{copiedKey === "email" ? "Copied" : "Copy"}</span>
                 </button>
               </div>
             </div>
@@ -161,11 +190,12 @@ export function ContactFooter() {
               className="h-6 w-6 rounded bg-white object-contain p-0.5"
             />
             <span>
-              &copy; {new Date().getFullYear()} Salunexia &middot; {CONTACT_CONTENT.company}
+              &copy; {new Date().getFullYear()} Salunexia &middot;{" "}
+              {CONTACT_CONTENT.company}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-6">
-            <a href="#chatbot" className="ui-link ui-focus hover:text-white">
+            {/* <a href="#chatbot" className="ui-link ui-focus hover:text-white">
               Chatbot
             </a>
             <a href="#why-whatsapp" className="ui-link ui-focus hover:text-white">
@@ -173,7 +203,7 @@ export function ContactFooter() {
             </a>
             <a href="#our-story" className="ui-link ui-focus hover:text-white">
               Our Story
-            </a>
+            </a> */}
           </div>
         </div>
       </div>
