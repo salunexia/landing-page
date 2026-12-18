@@ -1,0 +1,193 @@
+/*
+ * Salunexia Interaction Kit — mapped from better-design/assets/motion/interaction-kit.css
+ * Baseline tactile motion for buttons, links, tabs, and icon swaps.
+ */
+
+:root {
+  --ui-press-down: 80ms;
+  --ui-release: 520ms;
+  --ui-hover: 200ms;
+  --ui-focus: 160ms;
+  --ui-state: 260ms;
+  --ui-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ui-ease-color: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ui-spring-pop: linear(
+    0, 0.044, 0.155, 0.307, 0.475, 0.642, 0.794, 0.922, 1.023, 1.094, 1.139, 1.16, 1.162, 1.15,
+    1.129, 1.103, 1.075, 1.049, 1.025, 1.006, 0.991, 0.981, 0.976, 0.973, 0.974, 0.977, 0.981,
+    0.985, 0.989, 0.994, 0.997, 1, 1.002, 1.003, 1.004, 1.004, 1.004, 1.004, 1.003, 1.002, 1
+  );
+  --ui-spring-snap: linear(
+    0, 0.03, 0.105, 0.207, 0.32, 0.435, 0.545, 0.644, 0.732, 0.806, 0.867, 0.915, 0.953, 0.981,
+    1.001, 1.015, 1.023, 1.027, 1.028, 1.028, 1.026, 1.023, 1.02, 1.016, 1.013, 1.01, 1.008,
+    1.006, 1.004, 1.003, 1
+  );
+  --ui-focus-ring: #2F7CF6;
+  --ui-highlight: rgb(255 255 255 / 0.22);
+  --ui-highlight-on-light: rgb(91 33 182 / 0.08);
+}
+
+.ui-press {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transform: scale(1);
+  transition:
+    transform var(--ui-release) var(--ui-spring-pop),
+    background-color var(--ui-hover) var(--ui-ease-color),
+    border-color var(--ui-hover) var(--ui-ease-color),
+    color var(--ui-hover) var(--ui-ease-color),
+    box-shadow var(--ui-hover) var(--ui-ease-color),
+    filter var(--ui-hover) var(--ui-ease-color),
+    outline-offset var(--ui-focus) var(--ui-ease-out),
+    outline-color var(--ui-focus) var(--ui-ease-out);
+}
+
+.ui-press:active:not(:disabled):not([aria-disabled='true']),
+.ui-press[data-pressed] {
+  transform: scale(var(--ui-press-scale, 0.97));
+  filter: brightness(var(--ui-press-brightness, 0.94));
+  transition-duration: var(--ui-press-down);
+  transition-timing-function: var(--ui-ease-out);
+}
+
+.ui-press--on-dark {
+  --ui-press-brightness: 1.14;
+}
+
+.ui-press--surface {
+  --ui-press-scale: 0.988;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-press:hover:not(:disabled) .ui-icon-nudge {
+    transform: translateX(3px);
+  }
+}
+
+.ui-icon-nudge {
+  display: inline-block;
+  transition: transform 300ms var(--ui-spring-snap);
+}
+
+.ui-focus {
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+}
+
+.ui-focus:not(.ui-press, .ui-dim, .ui-link) {
+  transition:
+    outline-offset var(--ui-focus) var(--ui-ease-out),
+    outline-color var(--ui-focus) var(--ui-ease-out);
+}
+
+.ui-focus:focus-visible {
+  outline-color: var(--ui-focus-ring);
+  outline-offset: 2px;
+}
+
+.ui-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition:
+    background-size 320ms var(--ui-ease-out),
+    color var(--ui-hover) var(--ui-ease-color),
+    opacity 120ms linear,
+    outline-offset var(--ui-focus) var(--ui-ease-out),
+    outline-color var(--ui-focus) var(--ui-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-link:hover {
+    background-size: 100% 1px;
+  }
+}
+
+.ui-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+.ui-link:active {
+  opacity: 0.65;
+  transition-duration: 320ms, var(--ui-hover), 40ms, var(--ui-focus), var(--ui-focus);
+}
+
+.ui-dim {
+  transition:
+    opacity 320ms var(--ui-ease-out),
+    color var(--ui-hover) var(--ui-ease-color),
+    outline-offset var(--ui-focus) var(--ui-ease-out),
+    outline-color var(--ui-focus) var(--ui-ease-out);
+}
+
+.ui-dim:active {
+  opacity: 0.55;
+  transition-duration: 40ms, var(--ui-hover), var(--ui-focus), var(--ui-focus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-dim:hover .ui-icon-nudge {
+    transform: translateX(3px);
+  }
+}
+
+.ui-swap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.ui-swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 160ms var(--ui-ease-out),
+    transform 380ms var(--ui-spring-pop);
+}
+
+.ui-swap > :last-child {
+  opacity: 0;
+  transform: scale(0.5) rotate(-24deg);
+}
+
+.ui-swap[data-swapped='true'] > :first-child {
+  opacity: 0;
+  transform: scale(0.5) rotate(24deg);
+}
+
+.ui-swap[data-swapped='true'] > :last-child {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes msg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.msg-enter {
+  animation: msg-enter 280ms var(--ui-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-press,
+  .ui-icon-nudge,
+  .ui-swap > * {
+    transition-property: background-color, border-color, color, filter, opacity, box-shadow, outline-offset, outline-color;
+  }
+  .ui-press:active:not(:disabled):not([aria-disabled='true']),
+  .ui-press[data-pressed] {
+    transform: none;
+  }
+  .msg-enter {
+    animation: none;
+  }
+  .ui-swap > :last-child,
+  .ui-swap[data-swapped='true'] > :first-child {
+    transform: none;
+  }
+}
