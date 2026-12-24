@@ -2,8 +2,19 @@ import { useState } from "react";
 import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CONTACT_CONTENT } from "../data/salunexiaContent";
 
-export function ContactFooter() {
+interface ContactFooterProps {
+  onNavigate?: (path: string) => void;
+}
+
+export function ContactFooter({ onNavigate }: ContactFooterProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const handleLegalClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(path);
+    }
+  };
 
   const handleCopy = async (key: string, value: string) => {
     try {
@@ -195,15 +206,20 @@ export function ContactFooter() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-6">
-            {/* <a href="#chatbot" className="ui-link ui-focus hover:text-white">
-              Chatbot
+            <a
+              href="/privacy-policy"
+              onClick={(e) => handleLegalClick(e, "/privacy-policy")}
+              className="ui-link ui-focus hover:text-white"
+            >
+              Privacy Policy
             </a>
-            <a href="#why-whatsapp" className="ui-link ui-focus hover:text-white">
-              Why WhatsApp
+            <a
+              href="/terms-of-service"
+              onClick={(e) => handleLegalClick(e, "/terms-of-service")}
+              className="ui-link ui-focus hover:text-white"
+            >
+              Terms of Service
             </a>
-            <a href="#our-story" className="ui-link ui-focus hover:text-white">
-              Our Story
-            </a> */}
           </div>
         </div>
       </div>

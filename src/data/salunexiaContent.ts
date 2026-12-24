@@ -278,8 +278,8 @@ export const CONTACT_CONTENT = {
   whatsappHref: "tel:+6281808123424",
   phoneDisplay: "02139525970",
   phoneHref: "tel:+622139525970",
-  email: "salunexia@gmail.com",
-  emailHref: "mailto:salunexia@gmail.com",
+  email: "admin@salunexia.id",
+  emailHref: "mailto:admin@salunexia.id",
   company: "PT Aman Medika Jaya",
   address: "Revenue Tower Lt. 19 SCBD, Jl. Jend. Sudirman No. 52-53",
 };

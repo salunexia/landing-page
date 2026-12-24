@@ -9,14 +9,27 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  onNavigate?: (path: string, hash?: string) => void;
+}
+
+export function Navbar({ onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate('/', hash);
+    }
+    setMobileOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-canvas/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[72px] max-w-container items-center justify-between px-5 sm:px-8">
         <a
-          href="#top"
+          href="/#top"
+          onClick={(e) => handleNavClick(e, '#top')}
           className="ui-dim ui-focus flex items-center gap-3 rounded-control py-1"
           aria-label="Salunexia home"
         >
@@ -36,7 +49,8 @@ export function Navbar() {
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={`/${link.href}`}
+              onClick={(e) => handleNavClick(e, link.href)}
               className="ui-link ui-focus py-1 text-[15px] font-medium text-ink-secondary hover:text-ink"
             >
               {link.label}
@@ -46,7 +60,8 @@ export function Navbar() {
 
         <div className="hidden md:block">
           <a
-            href={WHATSAPP_CONTACT_HREF}
+            href={`/${WHATSAPP_CONTACT_HREF}`}
+            onClick={(e) => handleNavClick(e, WHATSAPP_CONTACT_HREF)}
             className="ui-press ui-press--on-dark ui-focus inline-flex h-10 items-center gap-1.5 rounded-control bg-brand px-4 text-[14px] font-semibold text-white hover:bg-brand-hover"
           >
             <span>Contact Us</span>
@@ -76,16 +91,16 @@ export function Navbar() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
+                href={`/${link.href}`}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="ui-dim ui-focus rounded-control px-3 py-2.5 text-[15px] font-medium text-ink-secondary hover:bg-surface hover:text-ink"
               >
                 {link.label}
               </a>
             ))}
             <a
-              href={WHATSAPP_CONTACT_HREF}
-              onClick={() => setMobileOpen(false)}
+              href={`/${WHATSAPP_CONTACT_HREF}`}
+              onClick={(e) => handleNavClick(e, WHATSAPP_CONTACT_HREF)}
               className="ui-press ui-press--on-dark ui-focus mt-3 inline-flex h-11 items-center justify-center gap-1.5 rounded-control bg-brand px-4 text-[15px] font-semibold text-white hover:bg-brand-hover"
             >
               <span>Contact Us</span>
