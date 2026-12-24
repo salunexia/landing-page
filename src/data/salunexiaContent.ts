@@ -39,6 +39,8 @@ export const CHATBOT_SECTION = {
   title: "WhatsApp-Based Healthcare Chatbot",
   intro:
     "Our current project is an automated WhatsApp assistant built to handle routine communication and administration between healthcare clinics and their patients.",
+  disclaimer:
+    "Administrative workflow only: Salunexia automates clinic scheduling, visit reminders, and pre-visit intake organization for review by licensed clinicians. It does not provide medical diagnoses, clinical advice, or sell medications or medical devices.",
   features: [
     {
       id: "registration",
@@ -131,9 +133,9 @@ export const CHATBOT_SECTION = {
     {
       id: "medical-info",
       number: "03",
-      title: "Medical Information Processing",
+      title: "Pre-Visit Intake Organization",
       description:
-        "Organizes relevant symptom notes and details from patient messages so healthcare practitioners can review them quickly.",
+        "Organizes pre-visit administrative intake notes from patient messages so licensed healthcare practitioners can review them before consultation.",
       patientName: "Dina Maharani",
       messages: [
         {
@@ -256,7 +258,7 @@ export const STORY_CONTENT = {
   paragraphs: [
     "Salunexia began in 2024 when Hottua and Abi met through mutual acquaintances and realized they shared the same conviction: healthcare technology should solve real daily problems.",
     "The idea started with Hottua, a medical doctor who saw firsthand how much time administrative work pulls away from clinical care. As AI and automation matured, he pictured a healthcare system where routine coordination runs quietly in the background—freeing doctors and staff to focus on patients.",
-    "Partnering with Abi, who experienced in software engineering and AI developement also done lead some digitalization projects across some industries. Those experience bring the idea of clinical insight took shape as working software.",
+    "Partnering with Abi, who brings experience in software engineering, AI development, and leading digitalization projects across multiple industries, that clinical insight took shape as working software.",
     "Today, we focus on practical technology that bridges everyday clinic operations and modern digital care.",
   ],
   visionTitle: "Our Vision",
@@ -281,5 +283,5 @@ export const CONTACT_CONTENT = {
   email: "admin@salunexia.id",
   emailHref: "mailto:admin@salunexia.id",
   company: "PT Aman Medika Jaya",
-  address: "Revenue Tower Lt. 19 SCBD, Jl. Jend. Sudirman No. 52-53",
+  address: "Revenue Tower Lt. 19 SCBD, Jl. Jend. Sudirman No. 52-53, Jakarta Selatan 12190, Indonesia",
 };

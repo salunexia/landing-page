@@ -72,6 +72,10 @@ export function ChatbotWorkbench() {
             <WhatsAppPreview feature={activeFeature} />
           </div>
         </div>
+
+        <p className="mt-8 border-t border-border pt-6 text-[13px] leading-[1.6] text-ink-muted">
+          {CHATBOT_SECTION.disclaimer}
+        </p>
       </div>
     </section>
   );
